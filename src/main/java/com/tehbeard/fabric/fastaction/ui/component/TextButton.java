@@ -59,7 +59,7 @@ public class TextButton extends WLabel {
 
     @Override
     public InputResult onMouseDown(MouseButtonEvent click, boolean doubled) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
         return fn.apply(click, doubled);
     }
 }

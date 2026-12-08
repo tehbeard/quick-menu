@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -46,7 +46,7 @@ public class ItemstackEntry extends WWidget {
         // Doesn't render texture...
         // (RenderPipeline pipeline, Identifier sprite, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight)
         context.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             isHovered ? TEXTURE_BUTTON_HOVER : TEXTURE_BUTTON,
             x,
             y,
@@ -71,7 +71,7 @@ public class ItemstackEntry extends WWidget {
 
     @Override
     public InputResult onMouseDown(MouseButtonEvent click, boolean doubled) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
         fn.accept(data);
         return InputResult.PROCESSED;
     }

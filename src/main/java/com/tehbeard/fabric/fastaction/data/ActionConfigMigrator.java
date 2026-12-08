@@ -42,7 +42,7 @@ public class ActionConfigMigrator {
         );
         var kb = action.getAsJsonArray("keybind").asList();
         if(!kb.isEmpty()) {
-            btn.setKeybind(InputConstants.getKey(new KeyEvent(kb.get(0).getAsInt(), kb.get(1).getAsInt(), 0)));
+            btn.setKeybind(InputConstants.getKey(new KeyEvent(kb.get(0).getAsInt(), kb.get(1).getAsInt(), 0, false)));
         }
 
         return btn;

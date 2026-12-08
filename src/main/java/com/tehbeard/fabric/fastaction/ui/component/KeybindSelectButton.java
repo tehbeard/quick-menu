@@ -54,7 +54,7 @@ public class KeybindSelectButton extends WButton {
                     InputConstants.getKey(new KeyEvent(
                         key,
                         keyCode,
-                        modifiers)
+                        modifiers, false)
                     )
                 );
             } else {

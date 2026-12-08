@@ -72,8 +72,11 @@ public class MinedeckScreen extends CottonClientScreen {
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
 
+        var mouseX = context.mouseX();
+        var mouseY = context.mouseY();
+        var a = context.deltaTracker().getRealtimeDeltaTicks();
 
         priorScreens.forEach(
             screen -> {
@@ -83,7 +86,7 @@ public class MinedeckScreen extends CottonClientScreen {
                 panel.paint(context, (width / 2) - (panel.getWidth() / 2), (height / 2) - (panel.getHeight() / 2), -1, -1);
             }
         );
-        super.extractRenderState(context, mouseX, mouseY, partialTicks);
+        super.extractRenderState(context);
 
         if (description != null) {
             WPanel root = description.getRootPanel();
